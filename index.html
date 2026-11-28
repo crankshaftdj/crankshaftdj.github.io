@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRANKSHAFT · DJ · Turku</title>
+<meta name="description" content="Crankshaft. DJ from Turku. Disco, house and groovy stuff.">
+<meta property="og:title" content="CRANKSHAFT">
+<meta property="og:description" content="DJ from Turku. Disco, house and groovy stuff.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0c12">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<script>
+/* =========================================================
+   EDIT HERE. Everything on the page comes from this block.
+   ========================================================= */
+const CONFIG = {
+  name: "CRANKSHAFT",
+  tagline: "disco · house · groovy stuff",
+  city: "Turku, FI",
+
+  // Upcoming gigs. Past dates hide themselves automatically.
+  // date: "YYYY-MM-DD"
+  gigs: [
+    { date: "2026-12-04", venue: "Bar Kuka", city: "Turku" },
+    { date: "2027-01-09", venue: "Bar Kuka", city: "Turku" },
+    { date: "2027-01-30", venue: "Bar Kuka", city: "Turku" },
+    { date: "2027-02-19", venue: "Bar Kuka", city: "Turku" },
+  ],
+
+  // Links, top to bottom. tag = the little label on the left.
+  links: [
+    { tag: "IG", label: "Instagram", sub: "@crankshaft.dj",        url: "https://www.instagram.com/crankshaft.dj/" },
+    { tag: "SC", label: "SoundCloud", sub: "mixes",                url: "https://soundcloud.com/crankshaftdj" },
+    { tag: "YT", label: "YouTube", sub: "recorded sets",           url: "https://www.youtube.com/@crankshaftdj" },
+    { tag: "RA", label: "Resident Advisor", sub: "gigs & artist page", url: "https://ra.co/dj/crankshaft" },
+    { tag: "ME", label: "Personal Instagram", sub: "@artuzki",     url: "https://www.instagram.com/artuzki/" },
+  ],
+
+  // Played at (shown as a small strip)
+  playedAt: ["Bar Kuka", "Bar Ö", "UG Klubi", "TYEMYY", "Sweet & Sour"],
+};
+</script>
+
+<style>
+  :root{
+    --bg:#0e0c12; --ink:#f5f0eb; --muted:#b9adb8; --kuka:#e88a4a;
+    --hot:#ff3b46; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);min-height:100%}
+  body{font-family:"JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  /* blurred colour blobs, like the posters */
+  .bg{position:fixed;inset:-20vmax;z-index:0;filter:blur(80px) saturate(1.1);opacity:.55;pointer-events:none}
+  .bg i{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
+  .bg i:nth-child(1){width:55vmax;height:55vmax;left:5%;top:0;background:#ff3d8b}
+  .bg i:nth-child(2){width:50vmax;height:50vmax;right:0;top:15%;background:#5b3bd9;animation-duration:28s}
+  .bg i:nth-child(3){width:45vmax;height:45vmax;left:20%;bottom:0;background:#e8603a;animation-duration:34s}
+  @keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.08)}}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(10,8,14,.85) 100%)}
+  .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  main{position:relative;z-index:3;max-width:480px;margin:0 auto;padding:56px 20px 40px}
+
+  header{text-align:center}
+  .avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 22px;
+    box-shadow:0 0 0 2px rgba(255,255,255,.18),0 12px 40px rgba(255,61,139,.35)}
+  h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:clamp(30px,9vw,42px);letter-spacing:.06em;line-height:1}
+  .tag{margin-top:14px;color:var(--muted);font-size:13px;letter-spacing:.08em}
+  .city{margin-top:6px;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+
+  section{margin-top:38px}
+  .h{font-family:"Michroma",sans-serif;font-size:11px;letter-spacing:.28em;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .h::after{content:"";flex:1;height:1px;background:var(--line)}
+  .live{width:9px;height:9px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px 2px rgba(255,59,70,.7);
+    animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35;box-shadow:0 0 4px 1px rgba(255,59,70,.4)}}
+
+  /* gigs */
+  .next{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;
+    background:var(--kuka);color:#fffaf3;text-decoration:none;box-shadow:0 10px 30px rgba(232,138,74,.28)}
+  .next .d{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+  .next .w{font-size:12px;opacity:.85;text-transform:lowercase}
+  .next .v{margin-left:auto;text-align:right;font-family:"Michroma",sans-serif;font-size:13px;letter-spacing:.06em}
+  .next .v small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.85;letter-spacing:.1em;margin-top:4px}
+  .later{list-style:none;margin-top:8px}
+  .later li{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px dashed var(--line);font-size:13px}
+  .later li span:first-child{color:var(--ink)}
+  .later li span:last-child{color:var(--muted)}
+  .nogigs{color:var(--muted);font-size:13px;padding:6px 4px}
+
+  /* links */
+  .links{display:grid;gap:10px}
+  .link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .15s ease,background .15s ease,border-color .15s ease}
+  .link:hover,.link:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.3);outline:none}
+  .link:active{transform:scale(.985)}
+  .pill{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-weight:600;font-size:13px;letter-spacing:.04em;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+  .link:first-child .pill{background:var(--kuka);border-color:transparent;color:#fffaf3}
+  .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .txt b{font-family:"Michroma",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:.05em}
+  .txt small{color:var(--muted);font-size:11.5px}
+  .arr{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .15s ease}
+  .link:hover .arr{transform:translateX(3px);color:var(--ink)}
+
+  /* played at strip */
+  .played{display:flex;flex-wrap:wrap;gap:8px}
+  .played span{font-size:11.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+  footer{margin-top:44px;text-align:center;color:var(--muted);font-size:10.5px;letter-spacing:.2em;opacity:.6}
+  @media (prefers-reduced-motion:reduce){.bg i,.live{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <img class="avatar" src="avatar.jpg" alt="Crankshaft">
+    <h1 id="name"></h1>
+    <p class="tag" id="tagline"></p>
+    <p class="city" id="city"></p>
+  </header>
+
+  <section id="gigs">
+    <div class="h"><span class="live"></span>NEXT</div>
+    <div id="gig-list"></div>
+  </section>
+
+  <section>
+    <div class="h">LISTEN · FOLLOW</div>
+    <nav class="links" id="links"></nav>
+  </section>
+
+  <section>
+    <div class="h">PLAYED AT</div>
+    <div class="played" id="played"></div>
+  </section>
+
+  <footer>CRANKSHAFT · TURKU</footer>
+</main>
+
+<script>
+(function(){
+  const C = CONFIG;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("name").textContent = C.name;
+  $("tagline").textContent = C.tagline;
+  $("city").textContent = C.city;
+
+  // gigs: keep today and future only
+  const today = new Date(); today.setHours(0,0,0,0);
+  const days = ["su","ma","ti","ke","to","pe","la"];
+  const up = C.gigs
+    .map(g => ({...g, d: new Date(g.date + "T00:00:00")}))
+    .filter(g => g.d >= today)
+    .sort((a,b) => a.d - b.d);
+  const fmt = d => d.getDate() + "." + (d.getMonth()+1) + ".";
+  const gl = $("gig-list");
+  if (!up.length) {
+    gl.innerHTML = '<p class="nogigs">new dates soon</p>';
+  } else {
+    const n = up[0];
+    gl.innerHTML =
+      '<div class="next"><div><div class="w">' + days[n.d.getDay()] + '</div><div class="d">' + fmt(n.d) + '</div></div>' +
+      '<div class="v">' + esc(n.venue).toUpperCase() + '<small>' + esc(n.city) + '</small></div></div>' +
+      (up.length > 1 ? '<ul class="later">' + up.slice(1).map(g =>
+        '<li><span>' + days[g.d.getDay()] + ' ' + fmt(g.d) + '</span><span>' + esc(g.venue) + ', ' + esc(g.city) + '</span></li>'
+      ).join("") + '</ul>' : '');
+  }
+
+  $("links").innerHTML = C.links.map(l =>
+    '<a class="link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+      '<span class="pill">' + esc(l.tag) + '</span>' +
+      '<span class="txt"><b>' + esc(l.label) + '</b><small>' + esc(l.sub) + '</small></span>' +
+      '<span class="arr">→</span></a>'
+  ).join("");
+
+  $("played").innerHTML = C.playedAt.map(v => '<span>' + esc(v) + '</span>').join("");
+})();
+</script>
+</body>
+</html>
