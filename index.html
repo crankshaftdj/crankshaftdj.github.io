@@ -3,195 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CRANKSHAFT · DJ · Turku</title>
+<title>crankshaft · dj · turku</title>
 <meta name="description" content="Crankshaft. DJ from Turku. Disco, house and groovy stuff.">
-<meta property="og:title" content="CRANKSHAFT">
+<meta property="og:title" content="crankshaft">
 <meta property="og:description" content="DJ from Turku. Disco, house and groovy stuff.">
 <meta property="og:image" content="https://crankshaftdj.github.io/og.jpg">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0e0c12">
+<meta name="theme-color" content="#0e0c0e">
 <link rel="icon" href="avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script>
-/* =========================================================
-   EDIT HERE. Everything on the page comes from this block.
-   ========================================================= */
+/* EDIT HERE. Everything on the page comes from this block. */
 const CONFIG = {
-  name: "CRANKSHAFT",
-  tagline: "disco · house · groovy stuff",
-  city: "Turku, FI",
-
-  // Upcoming gigs. Past dates hide themselves automatically.
-  // date: "YYYY-MM-DD"
   gigs: [
-    { date: "2026-12-05", venue: "Bar Kuka", city: "Turku" },
-    { date: "2027-01-09", venue: "Bar Kuka", city: "Turku" },
-    { date: "2027-01-30", venue: "Bar Kuka", city: "Turku" },
-    { date: "2027-02-19", venue: "Bar Kuka", city: "Turku" },
+    { date: "2026-12-05", venue: "bar kuka", city: "turku" },
+    { date: "2027-01-09", venue: "bar kuka", city: "turku" },
+    { date: "2027-01-30", venue: "bar kuka", city: "turku" },
+    { date: "2027-02-19", venue: "bar kuka", city: "turku" },
   ],
-
-  // Links, top to bottom. tag = the little label on the left.
   links: [
-    { tag: "IG", label: "Instagram", sub: "@crankshaft.dj",        url: "https://www.instagram.com/crankshaft.dj/" },
-    { tag: "SC", label: "SoundCloud", sub: "mixes",                url: "https://soundcloud.com/crankshaftdj" },
-    { tag: "YT", label: "YouTube", sub: "recorded sets",           url: "https://www.youtube.com/@crankshaftdj" },
-    { tag: "RA", label: "Resident Advisor", sub: "gigs & artist page", url: "https://ra.co/dj/crankshaft" },
-    { tag: "ME", label: "Personal Instagram", sub: "@artuzki",     url: "https://www.instagram.com/artuzki/" },
+    { label: "instagram", sub: "@crankshaft.dj",   url: "https://www.instagram.com/crankshaft.dj/" },
+    { label: "soundcloud", sub: "mixes",           url: "https://soundcloud.com/crankshaftdj" },
+    { label: "youtube", sub: "recorded sets",      url: "https://www.youtube.com/@crankshaftdj" },
+    { label: "resident advisor", sub: "artist page", url: "https://ra.co/dj/crankshaft" },
+    { label: "personal", sub: "@artuzki",          url: "https://www.instagram.com/artuzki/" },
   ],
-
-  // Played at (shown as a small strip)
-  playedAt: ["Bar Kuka", "Bar Ö", "UG Klubi", "TYEMYY", "Sweet & Sour"],
+  playedAt: ["bar kuka", "bar ö", "ug klubi", "tyemyy", "sweet & sour"],
 };
 </script>
 
 <style>
-  :root{
-    --bg:#0e0c12; --ink:#f5f0eb; --muted:#b9adb8; --kuka:#e88a4a;
-    --hot:#ff3b46; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--ink);min-height:100%}
-  body{font-family:"JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/*
+VOICE: quiet, confident, a flyer seen in a dark bar.
+IDEA: the page behaves like a night flyer: black stock, pale ink, one red dot.
+PICTURE: a 1-bit dithered portrait with a big red circle stamped over its corner.
+COLOUR and TYPE: black #0e0c0e, pale ink #ece8e2, signal red #ff2b1a. Archivo Black + JetBrains Mono.
+LAYOUT: one narrow column, big name, mono details, links as ruled rows.
+*/
+@font-face{font-family:"Archivo Black";src:local("Archivo Black"),url(ArchivoBlack-Regular.ttf) format("truetype")}
+@font-face{font-family:"JetBrains Mono";src:local("JetBrains Mono"),url(JetBrainsMono.ttf) format("truetype")}
+:root{--paper:#0e0c0e;--ink:#ece8e2;--red:#ff2b1a;--mute:#8a847d;--rule:#ece8e2}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{overflow-x:clip;font:15px/1.5 "JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+main{max-width:460px;margin:0 auto;padding:22px 20px 44px}
 
-  /* blurred colour blobs, like the posters */
-  .bg{position:fixed;inset:-20vmax;z-index:0;filter:blur(80px) saturate(1.1);opacity:.55;pointer-events:none}
-  .bg i{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
-  .bg i:nth-child(1){width:55vmax;height:55vmax;left:5%;top:0;background:#ff3d8b}
-  .bg i:nth-child(2){width:50vmax;height:50vmax;right:0;top:15%;background:#5b3bd9;animation-duration:28s}
-  .bg i:nth-child(3){width:45vmax;height:45vmax;left:20%;bottom:0;background:#e8603a;animation-duration:34s}
-  @keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.08)}}
-  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(10,8,14,.85) 100%)}
-  .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.02em}
+.top span:last-child{color:var(--mute)}
 
-  main{position:relative;z-index:3;max-width:480px;margin:0 auto;padding:56px 20px 40px}
+.hero{position:relative;margin-top:16px}
+.hero img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;image-rendering:pixelated}
+.stamp{position:absolute;right:-10px;bottom:-34px;width:46%;aspect-ratio:1;border-radius:50%;
+  background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8%;font-size:clamp(12px,3.4vw,14px);line-height:1.35}
+.stamp b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(22px,7vw,30px);line-height:1;margin:4px 0 6px;letter-spacing:-.02em}
+.stamp .venue{opacity:.95}
 
-  header{text-align:center}
-  .avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 22px;
-    box-shadow:0 0 0 2px rgba(255,255,255,.18),0 12px 40px rgba(255,61,139,.35)}
-  h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:clamp(30px,9vw,42px);letter-spacing:.06em;line-height:1}
-  .tag{margin-top:14px;color:var(--muted);font-size:13px;letter-spacing:.08em}
-  .city{margin-top:6px;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(46px,14.5vw,66px);
+  line-height:.9;letter-spacing:-.045em;margin-top:52px}
+.tag{margin-top:12px;font-size:13px}
 
-  section{margin-top:38px}
-  .h{font-family:"Michroma",sans-serif;font-size:11px;letter-spacing:.28em;color:var(--muted);
-    display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .h::after{content:"";flex:1;height:1px;background:var(--line)}
-  .live{width:9px;height:9px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px 2px rgba(255,59,70,.7);
-    animation:pulse 1.6s ease-in-out infinite}
-  @keyframes pulse{50%{opacity:.35;box-shadow:0 0 4px 1px rgba(255,59,70,.4)}}
+.h{margin-top:40px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:blink 1.6s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
 
-  /* gigs */
-  .next{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;
-    background:var(--kuka);color:#fffaf3;text-decoration:none;box-shadow:0 10px 30px rgba(232,138,74,.28)}
-  .next .d{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-  .next .w{font-size:12px;opacity:.85;text-transform:lowercase}
-  .next .v{margin-left:auto;text-align:right;font-family:"Michroma",sans-serif;font-size:13px;letter-spacing:.06em}
-  .next .v small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.85;letter-spacing:.1em;margin-top:4px}
-  .later{list-style:none;margin-top:8px}
-  .later li{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px dashed var(--line);font-size:13px}
-  .later li span:first-child{color:var(--ink)}
-  .later li span:last-child{color:var(--muted)}
-  .nogigs{color:var(--muted);font-size:13px;padding:6px 4px}
+.gigs{list-style:none;margin-top:10px;border-top:1.5px solid var(--rule)}
+.gigs li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(236,232,226,.35);font-size:14px}
+.gigs li:first-child{font-weight:500}
+.gigs li:first-child span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.gigs li span:last-child{color:var(--mute)}
+.none{padding:11px 0;border-bottom:1px solid rgba(236,232,226,.35);color:var(--mute)}
 
-  /* links */
-  .links{display:grid;gap:10px}
-  .link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--ink);
-    background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    transition:transform .15s ease,background .15s ease,border-color .15s ease}
-  .link:hover,.link:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.3);outline:none}
-  .link:active{transform:scale(.985)}
-  .pill{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    font-weight:600;font-size:13px;letter-spacing:.04em;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-  .link:first-child .pill{background:var(--kuka);border-color:transparent;color:#fffaf3}
-  .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
-  .txt b{font-family:"Michroma",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:.05em}
-  .txt small{color:var(--muted);font-size:11.5px}
-  .arr{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .15s ease}
-  .link:hover .arr{transform:translateX(3px);color:var(--ink)}
+.links{margin-top:10px;border-top:1.5px solid var(--rule)}
+.link{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid rgba(236,232,226,.35);
+  color:var(--ink);text-decoration:none;transition:padding .15s ease,background .15s ease,color .15s ease}
+.link b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.link small{color:var(--mute);font-size:12px}
+.link i{margin-left:auto;font-style:normal;font-size:18px}
+.link:hover,.link:focus-visible{background:var(--ink);color:var(--paper);padding-left:12px;padding-right:12px;outline:none}
+.link:hover small,.link:focus-visible small{color:#5a554f}
+.link:hover i{color:var(--red)}
 
-  /* played at strip */
-  .played{display:flex;flex-wrap:wrap;gap:8px}
-  .played span{font-size:11.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-
-  footer{margin-top:44px;text-align:center;color:var(--muted);font-size:10.5px;letter-spacing:.2em;opacity:.6}
-  @media (prefers-reduced-motion:reduce){.bg i,.live{animation:none}}
+.played{margin-top:10px;font-size:13px;line-height:1.7}
+footer{margin-top:46px;display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
 <main>
-  <header>
-    <img class="avatar" src="avatar.jpg" alt="Crankshaft">
-    <h1 id="name"></h1>
-    <p class="tag" id="tagline"></p>
-    <p class="city" id="city"></p>
-  </header>
+  <div class="top"><span>crankshaft · dj</span><span>turku, fi</span></div>
 
-  <section id="gigs">
-    <div class="h"><span class="live"></span>NEXT</div>
-    <div id="gig-list"></div>
-  </section>
+  <div class="hero">
+    <img src="hero.png" alt="Crankshaft with headphones on">
+    <div class="stamp" id="stamp"></div>
+  </div>
 
-  <section>
-    <div class="h">LISTEN · FOLLOW</div>
-    <nav class="links" id="links"></nav>
-  </section>
+  <h1>CRANK<br>SHAFT</h1>
+  <p class="tag">disco / house / groovy stuff</p>
 
-  <section>
-    <div class="h">PLAYED AT</div>
-    <div class="played" id="played"></div>
-  </section>
+  <div class="h"><span class="dot"></span>next</div>
+  <ul class="gigs" id="gigs"></ul>
 
-  <footer>CRANKSHAFT · TURKU</footer>
+  <div class="h">listen / follow</div>
+  <nav class="links" id="links"></nav>
+
+  <div class="h">played at</div>
+  <p class="played" id="played"></p>
+
+  <footer><span>crankshaft</span><span>bookings via ig dm</span></footer>
 </main>
 
 <script>
-(function(){
-  const C = CONFIG;
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  $("name").textContent = C.name;
-  $("tagline").textContent = C.tagline;
-  $("city").textContent = C.city;
-
-  // gigs: keep today and future only
-  const today = new Date(); today.setHours(0,0,0,0);
+{
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const days = ["su","ma","ti","ke","to","pe","la"];
-  const up = C.gigs
-    .map(g => ({...g, d: new Date(g.date + "T00:00:00")}))
-    .filter(g => g.d >= today)
-    .sort((a,b) => a.d - b.d);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const up = C.gigs.map(g => ({...g, d: new Date(g.date + "T00:00:00")}))
+    .filter(g => g.d >= today).sort((a,b) => a.d - b.d);
   const fmt = d => d.getDate() + "." + (d.getMonth()+1) + ".";
-  const gl = $("gig-list");
-  if (!up.length) {
-    gl.innerHTML = '<p class="nogigs">new dates soon</p>';
-  } else {
+
+  if (up.length) {
     const n = up[0];
-    gl.innerHTML =
-      '<div class="next"><div><div class="w">' + days[n.d.getDay()] + '</div><div class="d">' + fmt(n.d) + '</div></div>' +
-      '<div class="v">' + esc(n.venue).toUpperCase() + '<small>' + esc(n.city) + '</small></div></div>' +
-      (up.length > 1 ? '<ul class="later">' + up.slice(1).map(g =>
-        '<li><span>' + days[g.d.getDay()] + ' ' + fmt(g.d) + '</span><span>' + esc(g.venue) + ', ' + esc(g.city) + '</span></li>'
-      ).join("") + '</ul>' : '');
+    $("stamp").innerHTML = '<span>next</span><b>' + days[n.d.getDay()] + ' ' + fmt(n.d) + '</b><span class="venue">' + esc(n.venue) + '</span>';
+    $("gigs").innerHTML = up.map(g => '<li><span>' + days[g.d.getDay()] + ' ' + fmt(g.d) + '</span><span>' + esc(g.venue) + ', ' + esc(g.city) + '</span></li>').join("");
+  } else {
+    $("stamp").innerHTML = '<span>new dates</span><b>soon</b>';
+    $("gigs").outerHTML = '<p class="none">new dates soon</p>';
   }
 
   $("links").innerHTML = C.links.map(l =>
-    '<a class="link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
-      '<span class="pill">' + esc(l.tag) + '</span>' +
-      '<span class="txt"><b>' + esc(l.label) + '</b><small>' + esc(l.sub) + '</small></span>' +
-      '<span class="arr">→</span></a>'
+    '<a class="link" href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.label) + '</b><small>' + esc(l.sub) + '</small><i>↗</i></a>'
   ).join("");
-
-  $("played").innerHTML = C.playedAt.map(v => '<span>' + esc(v) + '</span>').join("");
-})();
+  $("played").textContent = C.playedAt.join(" · ");
+}
 </script>
 </body>
 </html>
